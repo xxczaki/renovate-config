@@ -16,6 +16,11 @@
 			"description": "Wait 4 days for npm packages to match pnpm minimumReleaseAge",
 			"matchDatasources": ["npm"],
 			"minimumReleaseAge": "4 days"
+		},
+		{
+			"description": "Give Docker updates their own branch so they don't collide with .nvmrc PRs that automerged first",
+			"matchDatasources": ["docker"],
+			"additionalBranchPrefix": "docker-"
 		}
 	]
 }
