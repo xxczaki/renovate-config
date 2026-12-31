@@ -6,10 +6,21 @@
 	"minimumReleaseAge": "24 hours",
 	"internalChecksFilter": "strict",
 	"commitBody": "Co-authored-by: Antoni Kępiński <22645979+xxczaki@users.noreply.github.com>",
+	"lockFileMaintenance": {
+		"description": "Update indirect dependencies too. Renovate can't check their release age, so pnpm does it with its own minimumReleaseAge",
+		"enabled": true,
+		"minimumReleaseAge": null
+	},
 	"packageRules": [
 		{
 			"description": "Automerge non-major updates",
 			"matchUpdateTypes": ["minor", "patch"],
+			"automerge": true
+		},
+		{
+			"description": "Automerge lockfile maintenance, but only for npm packages",
+			"matchManagers": ["npm"],
+			"matchUpdateTypes": ["lockFileMaintenance"],
 			"automerge": true
 		},
 		{
